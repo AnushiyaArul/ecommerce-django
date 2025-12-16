@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        .product {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .product a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{% if category %}{{ category.name }}{% else %}All Products{% endif %}</h1>
+
+    {% if products %} {% for product in products %}
+    <div class="product">
+        <a href="{% url 'products:product_detail' product.slug %}">
+                    {{ product.name }}
+                </a>
+        <p>Price: ${{ product.price }}</p>
+    </div>
+    {% endfor %} {% else %}
+    <p>No products available.</p>
+    {% endif %}
+</body>
+
+</html>

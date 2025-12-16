@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Shop{% endblock %}</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>My E-Commerce Website</h1>
+        <nav>
+            <a href="/">Home</a> |
+            <a href="/products/">Products</a> |
+            <a href="/cart/">Cart</a>
+        </nav>
+    </header>
+
+    <hr> {% block content %} {% endblock %}
+
+</body>
+
+</html>

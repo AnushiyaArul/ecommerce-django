@@ -1,0 +1,9 @@
+{% extends "base.html" %} {% block content %}
+<h2>Your Cart</h2>
+<ul>
+    {% for item in items %}
+    <li>{{ item.product.name }} x {{ item.quantity }} = ${{ item.total_price }}</li>
+    {% endfor %}
+</ul>
+<p>Total: ${{ total }}</p>
+<a href="{% url 'orders:create_order' %}">Proceed to Checkout</a> {% endblock %}

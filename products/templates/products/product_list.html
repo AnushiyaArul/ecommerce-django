@@ -1,0 +1,12 @@
+<h1>MigrantCare Products</h1>
+
+{% for product in products %}
+  <div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <strong>₹ {{ product.price }}</strong>
+    <hr>
+  </div>
+{% empty %}
+  <p>No products available</p>
+{% endfor %}
